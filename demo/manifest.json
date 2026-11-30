@@ -1,0 +1,76 @@
+{
+  "source": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+  "licence": "Creative Commons Attribution; UK Power Networks",
+  "files": [
+    {
+      "path": "measurements.csv",
+      "bytes": 24551172,
+      "records": 482697,
+      "headers": 1,
+      "malformed_structure": 0,
+      "sha256": "2012f24e8c0297a961fee0b03f6b282f38a608a565267e3d740c4fdeab31c777"
+    }
+  ],
+  "bytes": 24551172,
+  "records": 482697,
+  "fingerprint": "f78daac41ade624da16c4c91251bba1004251f46b9db7b987b38f7825ac04c45",
+  "tariff_counts": {
+    "Std": 234435,
+    "ToU": 248262,
+    "other": 0
+  },
+  "count_definition": "physical data rows excluding the header",
+  "parent_input_manifest": {
+    "source": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d",
+    "licence": "Creative Commons Attribution; UK Power Networks",
+    "files": [
+      {
+        "path": "smartmeter_parts_3gib.csv",
+        "bytes": 3222105449,
+        "records": 63334814,
+        "headers": 1,
+        "malformed_structure": 0,
+        "sha256": "ca644c55ddd1a176a725b57fb15ec3af5a5f7df5f5705e36aa7d3137c3df50b8"
+      }
+    ],
+    "bytes": 3222105449,
+    "records": 63334814,
+    "fingerprint": "47d9311331bbe59ebd2f2db192b7aee787e99eda6d002fbd5ef3e81cfaef7736",
+    "tariff_counts": {
+      "Std": 50502445,
+      "ToU": 12832369,
+      "other": 0
+    },
+    "count_definition": "physical data rows excluding headers; malformed/blank rows included"
+  },
+  "selection": {
+    "method": "smallest SHA-256(seed|tariff|LCLid), independently per tariff",
+    "seed": 20261118,
+    "eligible_reference_month": "2013-01",
+    "per_tariff": 8,
+    "households": {
+      "Std": [
+        "MAC004306",
+        "MAC003411",
+        "MAC004242",
+        "MAC000615",
+        "MAC000505",
+        "MAC005030",
+        "MAC002973",
+        "MAC000507"
+      ],
+      "ToU": [
+        "MAC001512",
+        "MAC005121",
+        "MAC002864",
+        "MAC000369",
+        "MAC002496",
+        "MAC005147",
+        "MAC001143",
+        "MAC002039"
+      ]
+    },
+    "rows": "all available rows for selected households in the parent input",
+    "cleaning": "none; retain source values, missing readings and duplicates"
+  }
+}
