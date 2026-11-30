@@ -1,0 +1,59 @@
+name: smartmeter-final
+
+x-spark-image: &spark-image apache/spark:4.0.1-scala2.13-java21-python3-ubuntu@sha256:fb5c5e61e7bb1be94b7f3a31afe1f73c5b4d20b6008f4ffa7278fc085da08a9e
+
+services:
+  spark:
+    image: *spark-image
+    user: "0:0"
+    init: true
+
+    entrypoint: ["python3", "/project/execute.py"]
+    command: ["--mode", "full", "--partitions", "32"]
+
+    cpus: 4.0
+    mem_limit: 8g
+
+    environment:
+      SPARK_HEAP: 6g
+      PROJECT_CONTAINER_LIMIT_GIB: "8"
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYTHONUNBUFFERED: "1"
+
+    ports:
+      - "127.0.0.1:4040:4040"
+
+    volumes:
+      - type: bind
+        source: .
+        target: /project
+        read_only: true
+
+      - type: bind
+        source: ${DATA_DIR:-./data}
+        target: /input
+        read_only: true
+
+      - ./evidence:/evidence
+
+  history:
+    image: *spark-image
+    user: "0:0"
+    init: true
+
+    entrypoint:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.history.HistoryServer
+
+    cpus: 1.0
+    mem_limit: 1g
+
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+      SPARK_HISTORY_OPTS: "-Dspark.history.fs.logDirectory=file:/events -Dspark.history.ui.port=18080 -Dspark.history.fs.update.interval=5s"
+
+    ports:
+      - "127.0.0.1:18080:18080"
+
+    volumes:
+      - ./evidence/events:/events:ro
